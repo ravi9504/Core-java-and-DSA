@@ -18,7 +18,7 @@ class collections{
          // .reverse() for reverse the order of collections
         -Collections.shuffle(); // Randomly rearrange the List useful for things such as Random Quiz questions, Randomized games
         -Collections.max() and min() // for maximum and minimum
-        -> Collections.binarySearch(n,30);  // searces a sorted list
+        -> Collections.binarySearch(n,30);  // searches a sorted list
  */
  public void fun(){
     List<Integer> num = new ArrayList<>();
