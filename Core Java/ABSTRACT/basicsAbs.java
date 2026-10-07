@@ -2,7 +2,7 @@ package ABSTRACT;
 /*
     * We cannot create the object of the Abstract class but we can take reference during _Dynamic Dispatch Method_
 
-    * If any class inherits the abstract class then it is being an abstract class automatically but if in inherited class all the abstract method of abstract class is overrided and defined then it can be concrete class     
+    * If any class inherits the abstract class then automatically it is being an abstract class  but if in inherited class all the abstract method of abstract class is overrided and defined then it would be a concrete class     
 */
 
 

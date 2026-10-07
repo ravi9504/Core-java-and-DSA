@@ -11,7 +11,7 @@ whereas list.of("A","B") is unmodifiable
 
 -> List.of()        vs    new ArrayList<>()
 
-As we know list.of(..) is unmodifiableor immutable but we it can be mutable like this 
+As we know list.of(..) is unmodifiable or immutable but it can be mutable like this 
 List<String>name= new ArrayList<>(List.of("Ravi","Amit"));
  names.add("Rahul");  works 
 

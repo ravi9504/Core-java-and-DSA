@@ -125,7 +125,7 @@ class collection {
     emp.addAll(emp2); // adds all the elements from another collection
     // emp2.remove("Ravi"); // removes an element 
     // emp2.remove(0); // here in remove method , we give index of element instead of value
-    // Here 0 does mean removing the value 0.      !Interview Trap
+    // Here 0 does not mean removing the value 0.      !Interview Trap
     // If we want to remove value 1 then  number.remove(Integer.valueOf(1))
 
     /*  .removeIf(Condition) : removing employee having some condition like 
@@ -137,7 +137,7 @@ class collection {
      */
 
     // .toArray() -> Converting collection into an array   Ex String []ar= names.toArray(new String[0]);
-    // .stream()-> allows you to process collection daya using the stream api
+    // .stream()-> allows you to process collection data using the stream api
     // Example:- emp.stream().filter(name->names.startWith("R")).forEach(System.out::println)
  }
   public void list(){
@@ -178,11 +178,11 @@ class collection {
     public void linkedList(){
         List<Integer>lis= new LinkedList<>();
         lis.add(4); lis.add(5); lis.add(7); lis.add(25);  lis.add(3);
-        System.out.println(lis.get(2) + " "+ lis.get(3)); // used to get the data of specific of index of the list if it fails then throws exception
-        // lis.removeFirst()    lis.removeLast()    used to remove the element based on index of first or last if it fails then it throws NoSuchElementException
-        // lis.offerFirst()  lis.offerLast()  used to retrieve the data from the first and last respectively and return true on success and if it fails then it return false
-        // lis.peakFirst()  lis.peakLast() used to retrieve the data from the first and last respectively and it throws null instead of throwing exception
-        // lis.pollFirst()  list.pollFirst() used to retrieve the data from the first and last respectively and it throws null instead if raising the exception
+        System.out.println(lis.get(2) + " "+ lis.get(3)); // used to get the data of specific index of the list if it fails then throws exception
+        // lis.removeFirst()    lis.removeLast()    used to remove and returns the element based on index of first or last if it fails then it throws NoSuchElementException
+        // lis.offerFirst()  lis.offerLast()  used to insert the data from the first and last respectively and return true on success and if it fails then it return false
+        // lis.peakFirst()  lis.peakLast() used to view( retrieves without removing ) the data from the first and last respectively and it throws null instead of throwing exception
+        // lis.pollFirst()  list.pollFirst() used to retrieve and removes the data from the first and last respectively and it throws null instead if raising the exception
     }
 
     public void hashMap(){
@@ -217,7 +217,7 @@ class collection {
                     Set<Map.Entry<Integer,String>>entries= emp.entrySet();
                     we commonly use 
                     for(Map.Entry<Integer,String> e: emp.entrySet()){
-                    System.out.println(entry.getKey + "->" + entry.getValue());}       
+                    System.out.println(e.getKey() + "->" + e.getValue());}       
          */ 
 
             Map<Integer,String> m= new HashMap<>();
@@ -275,7 +275,7 @@ class collectionFramework{
                                 JCF(Java Collection Framework)
             |                          |                            |
             Queue                   List                            Set
-            | Priority Queue        | ArrayList                     |HashSet
+            | Priority Queue        | ArrayList                     | HashSet
             |  ArrayDeque           | LinkedList                    | LinkedHashSet
             |  Vector               | Stack                         | TreeSet
 
@@ -288,8 +288,6 @@ CF has Interfaces,Implementation, Map Hierarchy, Utility Algorithms
         Implementations have ArrayList,LinkedList,HashSet,TreeSet, PriorityQueue, ArrayDeque
         Map Hierarchy have HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap
         Uitlity Algorithms have sort(), reverse(), shuffle(), max(), min(), frequency()
-        
-
      */
 
 }
@@ -368,7 +366,7 @@ class basics{
     PriorityQueue does not behave like a normal FIFO queue. It processes according to priority/order
     ex-  PriorityQueue<Integer>q= new PriorityQueue<>();
          q.add(50); q.add(10)
-         Now q.poll() return 10 because the smalles element has the highest priority under natural ordering
+         Now q.poll() return 10 because the smallest element has the highest priority under natural ordering
          RealWorld priorityQueue
             Hospital Emergency System
                 -Normal Patient
