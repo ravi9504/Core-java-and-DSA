@@ -1,0 +1,122 @@
+Q.  Why maven is important?
+A.  To know the importance of maven. First we should know if maven is not there then what difficulties we'll face
+    See we have to develop a project 
+    Find the correct JAR file online like library A
+    Download it
+    Add it to you project's classpath
+    After doing this we get to know that it requires Library b
+    Download and add that library too 
+    Resolve version conflicts if other libraries require different version
+    Repeat the process for new project 
+    Now imagine my projects need 30 this type of libraries then it would be difficult to manage it manually
+
+    The core problem is not writing the Java code. It's managing the libraries and build process required to turn 
+    that code into working application
+---------------------------------------------------------------------------------------------------------------
+Now what is maven?
+Apache maven is a build automation and dependency management tool commonly used in java projects
+  -> Dependency Management...  A dependency is a library or component your project need to use.
+  -> Build Automation... My java project needs several steps before it can be packaged and distributed.
+                  Compile java source files 
+                  Run tests
+                  Package the compiled application
+                  Potentially install or deploy the resulting artifact
+---------------------------------------------------------------------------------
+Files and its purposes--------
+        pom.xml->   Describes the project, dependencies , and build configuration
+        src/main/java-> Contains your main java source code 
+        src/main/resources-> Contains application resources and configuration files
+        src/test/java-> Contains test source code
+! Important    Maven does not replace java and JDK. We still need a compatible JDK to compile and run java code
+------------------------------------------------------------------------------------
+Know about the pom.xml (Project Object Model)
+ It is the main configuration file for maven project
+--------------------------------------------------
+How does maven obtain dependencies?
+At high level.....
+    We declare the dependency in pom.xml 
+    Run the maven command 
+    Maven reads the project configuration
+    Maven checks its local repository for the required artifact and version
+    If the artifact isn't available locally , maven attempts to obtain it from configured remote repository
+    Maven makes the resolved dependency available to the build.
+-------------------------------------------------------------------------------
+Local repository-> Maven stores downloaded artifacts in a local directory of your computer usually 
+                    C:/Users/ravir/.m2/repository
+Remote repository-> A remote repository is a server that stores Maven artifacts.
+                    One widely used public repository is Maven central.
+    !Important------ Maven does not automatically download every library in existence. It resolves the dependencies
+                      declared by the project and their required Transitive dependencies
+        Transitive dependencies----- It is a library required by the other library
+------------------------------------------------------------------------------------
+Some important elements of pom.xml
+    <project> -----> Root element of the maven project configuration
+    <modelVersion> ---> Version of the POM model specification
+    <groupId> ----> Identifies the organization or project group 
+    <artifactId> ---> Identifies this particular project or artifact
+    <version> ---> Identifies the project's version 
+   together , these three values from the project coordinates
+            com.company:helpdesk-app:1.0.0   groupId,artifactId,version
+------------------------------------------------------------------------------------------------------------------
+Some commands-> mvn compile -> it asks maven to compile the project's source code
+                mvn test-> it asks maven to run the project's tests, performing the necessary earlier build steps as 
+                        part of its lifecycle
+                mvn clean-> Removes the generated build output, normally the /target directory
+                mvn package-> Runs the earlier required lifecycle steps and packages the application such as into a JAR
+                mvn install-> Runs the earlier required lifecycle steps and installs the built artifact into your 
+                                local maven repository
+    lifecycle works behind the scene
+        validate-> compile->test-> package-> verify-> install-> deploy
+    Means if you run mvn package then maven does not jump directly to packaging rather it executes the earlier
+    required phases in that lifecycle First
+----------------------------------------------------------------------------
+What are /target and the local repository?
+So let's see typical project look like this..
+    helpdesk-app/
+        pom.xml
+        src/
+            main/
+                java/
+                resources/
+            test/
+                java/
+
+But after building, Maven may generate 
+    helpdesk-app/
+        pom.xml
+        src/
+        target/
+            classes/
+            test-classes
+            helpdesk-app-1.0.0.jar
+
+The target/ directory holds generated build output for this project. And the clean command removes that directory
+so that build can start fresh
+And in maven local repository .m2 where maven caches downloaded dependencies and where mvn install places locally
+installed artifacts
+--------------------------------------------------------------------------------
+            DEPENDENCY SCOPE
+    Maven provides dependency scopes to describe how dependencies are used
+    Scopes                                      Basic purpose
+compile                         Available on compile and runtime classpaths; default scope
+provided                        Needed for compilation but expected to be provided by runtime enviornment
+runtime                         Needed at runtime but normally required to compile the application's source code
+test                            Needed for compiling and running tests, not for the application's normal runtime
+----------------------------------------------------------------------------------
+Dependency scope vs  Dependency version Management
+    Dependency scope determines the classpaths in which dependency is available
+    Dependency version management determines which version Maven uses and where that version is specified
+----------------------------------------------------------------------------------------------------------
+Properties and dependency Management distinction....
+    Properties stores reusable values such as version numbers
+    Dependency Management manages dependency versions and related configuration, particularly across multi-module
+    projects
+---------------------------------------------------------------
+How would I troubleshoot in a real project?
+Suppose helpdesk has the dependency..
+And maven reports that it cannot resolve it
+Then instead of changing the version randmoly , investigate systematically
+    Read the complete maven error.
+    Verify the artifact exists
+    Check network access and repository configuration and Check credentials (if dependency comes from private 
+    repository)

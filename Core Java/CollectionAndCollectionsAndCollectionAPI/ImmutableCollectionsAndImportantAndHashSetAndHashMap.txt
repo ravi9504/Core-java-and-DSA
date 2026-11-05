@@ -66,7 +66,7 @@ Follow up question>>>>>
          Even if they are two different object, but business logic should say they are same
          HashCode()/ equals() contract
             Most important rules in java 
-            If a.equals(b)==true the a.hashCode()=b.hashCode() must be true   (equals Object-> same hashcode)
+            If a.equals(b)==true then a.hashCode()=b.hashCode() must be true   (equals Object-> same hashcode)
             But the reverse is not guaranteed
 
             ! Two different objects can have the same hash code that is called hash collision
@@ -74,7 +74,7 @@ Follow up question>>>>>
         Hash Collision.....
          Obj A     hash 100                     obj B      hash 100
         they have same hash 
-        Does that mean A.equals()==true------> NO 
+        Does that mean A.equals(B)==true------> NO 
         they can still be different objects 
         So java needs another check
             hashCode()->same bucket->equal()-> different Objects -> both can exist
@@ -184,7 +184,7 @@ Set Operations
 
                                     HashMap Important
 
--> computeIfAbsent() = this operation performs only if the key exist. Mostly used in real applications
+-> computeIfAbsent() = this operation performs only if the key is not available. Mostly used in real applications
     Suppose you want group employees by department then 
         Map<String, List<String>departEmp= new HashMap<>();
         then
@@ -193,13 +193,13 @@ Set Operations
         Does key "Java" exist?
          if not new ArrayList<>(); then java-> [] then returned list recieves .add("Ravi");
 
--> computeIfPresent()= thisoperations perform only if the key exist
+-> computeIfPresent()= this operations perform only if the key exist
     Ex: Map<String, Integer> scores= new HashMap<>();
         scores.put("Ravi",90);
             Now scores.computeIfPresent("Ravi", (key,value)->value+5);
                 Result= 95
 
--> compute() = let us to calculate a mapping whether the kye is currently present or absent 
+-> compute() = let us to calculate a mapping whether the key is currently present or absent 
     Ex-> map.compute("Ravi", (key,value)-> {if (value==null) return 1; else return value+1;})
     this is more flexible than computeIfAbsent and computeIfPresent
 

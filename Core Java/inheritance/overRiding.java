@@ -12,7 +12,8 @@ public class overRiding {
         sup1.display();   // Welcome to the coding world:     Since the derived class object is created so the base class method is overrided and 
                             //                                  the derived class method is executed
 
-        // sub s1= new sup();      this throws error because we cannot create object of base class by taking reference of derived class.... but it's opposite is applicable.    EX:->   Since a class tv which is old and other class smart tv which is inherit tv class with some extra feature. So Smart TV can be TV but old TV can't be smart TV 
+        // sub s1= new sup();      this throws error because we cannot create object of base class by taking reference of derived class.... but it's opposite is applicable.   
+        //  EX:->   Since a class tv which is old and other class smart tv which is inherit tv class with some extra feature. So Smart TV can be TV but old TV can't be smart TV 
 
 
 
@@ -92,7 +93,7 @@ class smartTv extends  tv{
 //                                                      !IMPORTANT NOTE    
 
 
-//                                      IN dynamic dispatch method if the super class method is overrided in derived class then the method of derived classm will execute or call  and also then extra method of derived class is not applicable to call or execute in dynamic method dispatch..
+//                                      IN dynamic dispatch method if the super class method is overrided in derived class then the method of derived class will execute or call and also then extra method of derived class is not applicable to call or execute in dynamic method dispatch..
 
 
 

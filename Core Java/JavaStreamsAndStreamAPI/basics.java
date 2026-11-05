@@ -38,7 +38,7 @@ Terminal-> they trigger the stream pipeline
                 allMatch(), noneMatch(), min(), max()
 
             ! Lazy Evaluation
-        Means the stream pipeline will not be trigerred until the terminal operation is 
+        Means the stream pipeline will not be triggered until the terminal operation is 
         not connected to it(or the stream pipeline)
             List<Integer> nums= List.of(1,2,3,4,5);
             Stream<Integer>stream= nums.stream().filter(n->
@@ -191,7 +191,7 @@ filter() vs Map()
                 Suppose List<String>nam=List.of("Ravi","Ramesh","Rakesh");
                 String result= nam.stream().collect(Collectors.joining(","));   // Ravi,Ramesh,Rakesh
                     with prefix and suffix
-                        String result= nam.stream().collect(Collectors.joining(",","[","]"));   // [Ravi,Ramesh,Rakesh]
+                        String result= nam.stream().collect(Collectors.joining("," , "[","]" ));   // [Ravi,Ramesh,Rakesh]
         ->groupingBy() -> 
                 Ex: List<Employee>emp;       group employees by department
                     Map<String,List<Employee>>gEmp= emp.stream().collect(Collectors.groupingBy(Employee::getDepartment));

@@ -46,7 +46,6 @@ class WrapperClass{
     9. equals(): This method is used to compare two Integer, Double, Float, Long, Boolean, Character values.
     10. hashCode(): This method is used to return the hash code of Integer, Double, Float, Long, Boolean, Character values.
 
-
     Why wrapper classes are immutable?
     The wrapper classes are immutable because once the object is created, its value cannot be changed.
     For example, if we create an Integer object with value 10, we cannot 
@@ -55,14 +54,20 @@ class WrapperClass{
     designed to be immutable to ensure that they can be safely used in 
     multi-threaded environments without the need for synchronization.
 
-    Durring comparison why we use equals() method instead of == operator?
+    During comparison why we use equals() method instead of == operator?
     The == operator compares the reference of the object, not the value of the object.
     The equals() method compares the value of the object, not the reference of the object.
-    For example, if we create two Integer objects with value 10, the == operator will return false because the reference of the two objects is different, but the equals() method will return true because the value of the two objects is the same.
-    Therefore, we should use the equals() method to compare the value of the object instead of the == operator.
-    The == operator is used to compare the reference of the object, not the value of the object. The equals() method is used to compare the value of the object, not the reference of the object. Therefore, we should use the equals() method to compare the value of the object instead of the == operator. 
+    For example, if we create two Integer objects with value 10, the == operator will return false because the 
+    reference of the two objects is different, but the equals() method will return true because the value of the 
+    two objects is the same.
 
-    Perfromace wise primitive is fast and does not consume more memory as compared to wrapper class because wrapper class is object and object consume more memory as compared to primitive data type.
+    Therefore, we should use the equals() method to compare the value of the object instead of the == operator.
+    The == operator is used to compare the reference of the object, not the value of the object. The equals() 
+    method is used to compare the value of the object, not the reference of the object. Therefore, we should use 
+    the equals() method to compare the value of the object instead of the == operator. 
+
+    Performance wise primitive is fast and does not consume more memory as compared to wrapper class because 
+    wrapper class is object and object consume more memory as compared to primitive data type.
     So, we should use primitive data type instead of wrapper class whenever possible.
 
     When to use primitive->

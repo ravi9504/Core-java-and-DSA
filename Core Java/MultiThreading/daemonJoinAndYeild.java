@@ -4,11 +4,12 @@ package MultiThreading;
     DaemonThread:- This Thread is background thread that provide service to the other thread and terminated when main thread terminates.
     Example:- Garbage Collector is thread that run automatically by JVM and terminates when main thread terminates
 
-    Join Thread:- This threads provide collaboration and consistency. Join thread is used for that the other thread will not start until the   Join tread does not terminate. And it also provide consistency for a few moments like 100 miliseconds
+    Join Thread:- This threads provide collaboration and consistency. Join thread is used for that the 
+    other thread will not start until the Join tread does not terminate. 
+    And it also provide consistency for a few moments like 100 miliseconds
 
     Yeild Thread:- This thread provide more opportunity to the other thread to execute.
  */
-
 
 
 class myThread extends Thread{

@@ -4,13 +4,13 @@
 /*   All methods are abstract (by default) in interface but in JAVA 8 'default','static' was introduced
     To inherits the interface in class we use 'implements'
     To inherits the interface in iterface we use 'extends'
-    Interface variable is public static final (by default) and we have to define the variable there in that interface only unless it shows compiler error   
+    Interface variable is public static final (by default) and we have to define the variable there in that interface only or it shows compiler error   
 
     @FunctionalInterface // this is annotation is used to show (java tells us) that  if there is any chance of error regarding functional interface
     like if we give annotation and we wrote two method in that interface then it will show error beacuse functional interface should have only one abstract method
 
 
-    ! lambda Expression ->(why we use it) to reduce the number lines which executes that same as it was executing before and lambda expression is used with functional interface only    
+    ! lambda Expression ->(why we use it) to reduce the number of lines which executes that same as it was executing before and lambda expression is used with functional interface only    
 */
 
 @FunctionalInterface
@@ -28,7 +28,10 @@ interface test1 extends  test{
         System.out.println("This is default method it is used java 8 version onwards");
     }
     // use of default mehtod is that if we create the method is abstract, we have to override the method but now in default method no need of overriding and it is accessible through implemented class.....     
-    // One more use of defalut method is that if in future we want to modify the interface then the call will become abstract so that it was not possible to modifing the interface so we use default method to modify the interface..
+    // One more use of default method is that if we want to inherit some properties in another class or interface then we can use default method in interface and we can use that method in another class or interface without overriding it.
+    // As we know that in interface we can create the method without body and if we inherit the inteface then we 
+    // have to override the method and the method is being modified but in default method we can use that method 
+    // without overriding it and it is accessible through implemented class or interface.
 
 
 

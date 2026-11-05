@@ -35,6 +35,13 @@ class Enum{
         // java won't allow  Role r="developer";   it gives compilation error
         System.out.println(r);  // DEVELOPER
         r.doWork();  // Employee is working
+        System.out.println(Role.valueOf("TESTER"));  // TESTER
+        System.out.println(Role.DEVELOPER.ordinal());  // 0
+        System.out.println(Role.values());  // [DEVELOPER, TESTER, MANAGER, HR]
+        System.out.println(Role.DEVELOPER.name());  // DEVELOPER
+        System.out.println(Role.DEVELOPER.compareTo(Role.HR));  // -3
+        System.out.println(Role.HR.compareTo(Role.DEVELOPER));  // 3
+        System.out.println(Role.DEVELOPER.compareTo(Role.DEVELOPER));  // 0
     }
 }
 

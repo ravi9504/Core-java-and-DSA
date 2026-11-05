@@ -4,7 +4,7 @@ public class challenge {
 
     public static void main(String[] args) {
 
-        // product itemno price quantity name
+        // product item no price quantity name
         product p = new product("23Ab4C", "Cosmetics");
         p.setQuantity(20);
         p.setPrice(200000);

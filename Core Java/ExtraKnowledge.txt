@@ -1,0 +1,196 @@
+ArrayList.remove(0) shifts the remaining elements which takes O(n) time.But for high-volume system, a bounded deqeue can be more appropriate
+because removing from the front is efficient.
+
+static List<Employee> employees= new ArrayList<>();
+Employee e= new Employee("Ravi");
+employee.add(e);   e=null;
+q. Does declaring the list static mean its objects can never be garbage-collected?
+Answer:   static does not mean "never-garbage-collected". It means the field belongs to the class rather than an 
+         individual object. A static variable remain reachable while its class is loaded but the individual elements
+         can become eligible for the collection when their refereces is removed and no other reachable references exist
+
+Employee a=new Employee("Ravi")
+Employee b=a;
+Employee c=b;
+a=null; b=null;   System.out.println(c.getName()); // Ravi because a and b becoming null but c still referencing
+                                                        to that object so employee object is still reachable by c reference
+c=null;
+
+After c=null the employee object is eiligble for the garbage collector. Because after a=null and b=null there is one point
+through which the object is accessible is c but when c=null then object is eligible for gc
+
+String ticket= new String("Ticket-101");
+List <String>tickets= new ArrayList<>();
+tickets.add(ticket);
+ticket.clear();
+System.out.println(tickets);
+q. Will the ticketID be eligible for the garbage collection immediately after clear() and why or why not?
+Answer: is  the new String(.....) object eligible for garabge collection immediately after clear()? no in this code it
+        is not eligible because the local variable ticket still references that object.
+        After tickets.clear(), the list removes its element references but variable ticket still point to that object. Therefore,
+        that objects remains reachable.
+
+Heap vs. Stack
+ Heap-> Objects and arrays, object instance fields, Memory managed by the garabge collector
+ Stack-> Method-call frames, Local primitive values,  Local referece varaible, Each thread has its own JVM  stack
+
+
+Three problems we can distinguish
+Problem 1- Memory leak / Unwanted retention
+What happens- Objects remain reachable longer than intended
+Typical clue- Used heap keep growing after similar workloads
+
+Problem 2- High allocation rate
+What happens- Many objects are created rapidly 
+Typical Clue- Frequent garbage collector activity and allocation pressure
+
+Problem 3- Memory Exhaustion 
+What happens- The JVM cannot satisfy an allocation
+Typical clue- Possible OutOfMemoryError
+
+
+
+Difference between Abstract Class and Final Class
+ Abstract class mean to be inherited because the method that is declared in abstract class is defined by concreat class
+ Final class mean to be that it cannot be inherited from the other Class
+
+
+ SEALED CLASS   ->>>>>>>>   know about sealed keyword
+
+ Sealed classes is a class that restricts which other classes are allowed to extend it because normally when 
+ non-final class is being created then it can be extended by any classes.
+  Ex-> Imagine we are developing the upi payment system. My business rules say that only UPI, Card, Cash payment type
+        is permitted. Then here sealed class play an important role
+
+Some keyword in this and its meaning
+
+ sealed-> Restricts which classes can directly extend this class
+ permits-> list the classes permitted to extend it
+ final-> prevents a class from being inherited further
+ non-sealed-> Allows a permitted subclass to reopen inheritance
+
+
+
+Record Classes---------- 
+Reacord class is a special kind of java class designed to represent data with fixed set of components. 
+It is generally used to store the data.........(might be)
+
+Difference between traditional appraoch and using Record
+
+---- Traditional appraoch
+     public class employee{ 
+        private int id;
+        private String name;
+
+        public int getId(){return id;}
+        public String getName(){return name;}
+
+        @Override
+        public String toString(){ return "Employee{ id = "+id+", name=' "+'\' ' +'}'}
+     }
+
+---- but in using record appraoch
+  public record Employee(int id, String name){}
+       that's it for above line
+       And compiles generates important members for you, like 
+          A canonical constructor
+          An accessor for each component
+          equals()
+          hashCode()
+          toString()
+
+
+Conceptually record behaves like
+
+public final class Employee extends java.lang.Record{
+        private final int id;
+        private final String name;
+
+        public Employee(int id, String name){
+                this.id=id;
+                this.name=name;
+        }
+
+        public int id(){return id;}
+        public String name(){return name;}
+
+        // Similarly hashCode, toString, equals
+}
+
+
+
+!  Notes
+ I didn't create the constructor but we can create the object with two components (id, name)
+
+
+
+DTO-> Data Transfer Object which carries data between different part of an application
+          Client-> SpringBoot API
+          Controller-> Service
+          Backend-> Client
+
+
+
+Record are useful in REST APIS: they reduce boilerplate without changing the basic request-response workflow
+
+
+
+Questions----------------------------------------------------------------------------------------------
+
+Are records are immutable?
+let's understand
+ Employee e= new Employee(101, "Ravi");
+ // but it gives compiler error when I'll try to
+ e.name="Amit"; 
+ // because the component fields are final so we cannot reassign them after construction 
+ but in this list mutable like this
+ Ex->
+  public record Team(String team, List<String>members){}
+  public class main{public static void main(String args[]){
+        List<String>members= new ArrayList<>();
+        members.add("Ravi");
+        Team t= new Team("Backend", members);
+        team.members().add("Amit");
+        System.out.println(team.members());
+  }}                // [Ravi, Amit]
+
+  This is possible because the record's members field is final, but the object referenced by that field is still a 
+  mutable ArrayList
+  The reference cannot be reassigned through the record, but the  referenced list can be modified
+
+If I don't want that the list should be mutable then 
+
+  public record Team(String team, List<String>members){
+        public Team{members= List.copyOf(members);}
+  }
+   public class main{public static void main(String args[]){
+        List<String>members= new ArrayList<>();
+        members.add("Ravi");
+        Team t= new Team("Backend", members);
+        team.members().add("Amit");
+        System.out.println(team.members());
+  }}    [Ravi]
+  if attempting to modify it through the accessor:
+   team.members().add("Amit"); then it throws UnsupportedOperationException   because List.copyOf() makes an unmodifiable list
+   and canonical constructor stores that copy.
+
+Intefaces can also be sealed with permits
+
+
+
+
+Q. Do records have constructors?
+A record recieves a canonical constructor corresponding to its components
+                public record Employee(int id, String name){}
+
+Q. Should we use records for every DTO?  No. Records are particularly useful for data carriers with a fixed set of components.
+
+Q. can we use records with Spring Boot and JPA?
+Records are commonly used as Spring Boot request and reponse DTOs.
+However, a record is not autmatically a suitable JPA entity. Standard JPA entity requirements and provider behavior
+differ from record semantics. JPA entities commonly need no-argument constructor and mutable persistent state, 
+while records are final and have final component fields.
+ A common architecture is: REST request-> Request DTO (record)-> Service-> JPA entity(Ordinary class)
+ -> Database-> Response DTO (record)-> REST response(record)
+
+

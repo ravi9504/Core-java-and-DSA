@@ -49,7 +49,7 @@ public class basics {
 
     Q. Why does read() return int instead of byte?
     --> Because -1 needed to represent End Of File.  A byte has 256 possible values. Java needs
-        a separate value of EOF. So read() returns an int.  0-255== valid type but -1= EOF is an int
+        a separate value for EOF. So read() returns an int.  0-255== valid type but -1= EOF is an int
         that is the reason.
 Memory Perspective...... Suppose: data.txt="ABC" when java executes in.read() then OS/file system
                                     provides data to java

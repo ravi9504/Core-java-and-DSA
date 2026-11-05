@@ -1,6 +1,5 @@
 public class OneformatSpecifier {
     public static void main(String[] args) {
-        
         int x=10;
         float y=0.0012f;
         char z= 'A';
@@ -12,7 +11,8 @@ public class OneformatSpecifier {
 
         float a= 2423.34324f;
         System.out.printf("%4.2f",a);
-        // 2423.34     4--> width of the number in output    .--> flags means +,-,. and all   2--> width after flags f-> precision    go to formatSpecifier.png
+        // 2423.34     4--> width of the number in output    .--> flags means +,-,. and all   
+        // 2--> width after flags f-> precision    go to formatSpecifier.png
 
     }
 

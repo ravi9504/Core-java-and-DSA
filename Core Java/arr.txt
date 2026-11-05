@@ -34,7 +34,7 @@ Important question why this System.arraycopy() is faster than manual copying
         our repeated java level instruction-> array access and loop handling and copy operation 
 
         whereas in System.arraycopy() is highly optimized by jvm. The jvm can use specialized
-        low-level mechanism to copy array memory, and depeing upon array type and runtime situation
+        low-level mechanism to copy array memory, and depending upon array type and runtime situation
 this is where constant make factor difference      like A->100n   B-> 5n
 as we are seeing both are O(n) but B is much faster than A
 

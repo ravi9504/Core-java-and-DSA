@@ -1,5 +1,5 @@
 // package ExceptionHandling;
-// and a part that should be execute always whether there is exception or not anf for this we use 'finally' (last part of the try-catch block) 
+// and a part that should be execute always whether there is exception or not and for this we use 'finally' (last part of the try-catch block) 
 
 
 
@@ -52,7 +52,7 @@ public class basicsExceptionHandling {
         c=a/b;
         System.out.println(c);
         System.out.println("bye");
-        // the error is manage by 'JVM' and the error is 'java.lang.ArithmeticException: / by zero'
+        // the error is managed by 'JVM' and the error is 'java.lang.ArithmeticException: / by zero'
         */
 /* 
  
@@ -100,7 +100,7 @@ System.out.println(c);
             int c=b/a;
         } catch (Exception e) {
             // System.out.println(e.getMessage());    // output   (  / by zero    )
-            System.out.println(e);   // output    java.lang.ArithmeticException: / by zero        if we write 'e' then it automaticall call toString method
+            System.out.println(e);   // output    java.lang.ArithmeticException: / by zero        if we write 'e' then it automatically call toString method
 
 
 
@@ -108,7 +108,7 @@ System.out.println(c);
 
             // printStackTrace
             System.out.println(meth3());
-              this is output of the above line means this exception trace the error and th
+              this is output of the above line means this exception trace the error
               at ExceptionHandling.basicsExceptionHandling.meth1(basicsExceptionHandling.java:77)
            at ExceptionHandling.basicsExceptionHandling.meth2(basicsExceptionHandling.java:81)
            at ExceptionHandling.basicsExceptionHandling.meth3(basicsExceptionHandling.java:84)

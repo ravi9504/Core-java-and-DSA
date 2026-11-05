@@ -21,7 +21,7 @@
 /*
  
 class myThread extends Thread{
-    public void run(){     // We have overWrite the run in using Thread Class and Runnable Interface also
+    public void run(){     // We overWrite the run in using Thread Class and Runnable Interface also
 
         int i=1;
         while (true) {

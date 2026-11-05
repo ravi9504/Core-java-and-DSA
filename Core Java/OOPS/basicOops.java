@@ -5,7 +5,7 @@ public class basicOops {
         rectangle r= new rectangle();    // this is a way to create an object of the class 
         r.length=12;      // this is a way to give input to the variable of the other class with help of object
         r.breadth=20;
-        System.out.println("Area of rectangle is: "+r.area());   // r.area() is a way to access the the medthod of the other class with the help of object
+        System.out.println("Area of rectangle is: "+r.area());   // r.area() is a way to access the the method of the other class with the help of object
         System.out.println("Perimeter of rectangle is: "+r.perimeter());
         System.out.println("Given rectangle is square :"+r.isSquare());
 

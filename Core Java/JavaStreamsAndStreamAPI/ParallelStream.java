@@ -61,7 +61,7 @@ Common Stream mistakes:::::
 
 
     Why ArrayList is unsafe for prallelStream()?
-    Due to race consition ( means accessing array multiple thread at a 
+    Due to race condition ( means accessing array multiple thread at a 
     same time that make output inconsistent and unexpected result)
     Conceptually
     prallelstream do 
