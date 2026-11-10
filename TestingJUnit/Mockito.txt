@@ -1,0 +1,139 @@
+                                                Mockito
+Why?
+     In real springboot application, services depend on repositories, APIs, and other services. 
+Example:   Imagine EmployeeService that retrives an employee from a database.
+          Without mockito, testing service may require running database. That makes a simple unit test slower and harder to maintain. But mockito lets us create a mock repository: a controlled substitute of database that behaves exactly as our test instructs.
+        
+@Mock---> Creates a fake dependency
+@InjectMocks---> Create the dependency and injects the availble mocks 
+when().return()---> Defines what mock should return 
+verify()--->Check whether the dependency method was called
+
+    Example:: @ExtendWith(MockitoExtension.class)     // intializes Mockito's junit 5 integration
+class EmployeeServiceTest {
+
+    @Mock                  // creates mock EmployeeRepository
+    private EmployeeRepository repository;
+
+    @InjectMocks          // creates EmployeeService and injects that mock through its constructor
+    private EmployeeService service;
+
+    @Test
+    void shouldReturnEmployeeWhenFound() {
+
+        // Arrange
+        Employee employee = new Employee(1L, "Ravi");
+
+        when(repository.findById(1L))
+                .thenReturn(Optional.of(employee));        // configures the mock's response
+ 
+ // The service calls the mock instead of a real database
+        // Act
+        Employee actual = service.getEmployee(1L);
+
+        // Assert
+        assertEquals("Ravi", actual.getName());
+ 
+        verify(repository).findById(1L);  // Junit checks the result while verify() checks the interaction
+    }
+
+    @Test
+    void shouldThrowExceptionWhenEmployeeNotFound() {
+
+        // Arrange
+        when(repository.findById(99L))
+                .thenReturn(Optional.empty());
+
+        // Act + Assert
+        assertThrows(
+                EmployeeNotFoundException.class,
+                () -> service.getEmployee(99L)
+        );
+
+        verify(repository).findById(99L);
+    }
+}
+
+
+
+// COMMON INDUSTRY MISTAKES 
+ Mocking the service itself when the goal is to test its business logic
+ Forgetting to stub a repository method before calling the service.
+ Testing only the returned value and never checking important interactions.
+ Using Mockito for every dependency, even when the real lightweight object is more appropriate.
+ Confusing unit tests with integration tests.
+
+
+when(repository.findById(10L))
+        .thenReturn(Optional.empty());       // when the service asks the repository for employee ID 10, pretend that no
+                                                employee found
+    Optional.of(employee)---------->  Employee found
+    Optiona.empty()---------------->  Employee not found
+
+Suppose your service calls repository.save(employee). What does verify(repository).save(any(Employee.class)) check?
+It checks whether save() was called with an object of type of Employee
+
+                        ARGUMENTCAPTOR
+    ex. Suppose the service saves this employee
+    new Employee(10l , "Ravi");
+    Now we want to capture the employee passed to the repository and check its name.
+        ArgumentCaptor<Employee> captor= ArgumentCaptor.forClass(Employee.class);   // creates a captor that can capture an 
+                                                                                        Employee Argument 
+        verify(repository).save(captor.capture());   // verifies that save() was called and captures the exact employee passed 
+                                                                                    to it
+        assertEquals("Ravi", captor.getValue().getName()); // captor.getValue()---> retrieves the captured employee. Thereafter it checks whether it is equal or not.
+
+
+!Important Distinction
+    any(Employee.class) check whether an argument of the expected type was passed
+    ArgumentCaptor lets us inspect the actual argument and verify its properties
+
+verify(repository,times(2)).save(employee);     here times tell that how many time verify is being called
+----->   never() — Verify that a method was NOT called
+-----> atLeast() and atMost()  when don't need of exact number of calls
+            Example: verify(emailService, atLeast(2)).sendWelcomeEmail(any(Employee.class));
+                --> The mail method must have been called at least twice.
+            Example: verify(emailService, atMost(2)).sendWelcomeEmail(any(Employee.class));
+                --> The mail method must have been called more than twice.
+--> verifyNoInteractions(repository, emailService); // This verifies that neither mock recieved any interaction
+
+                        Difference 
+    Suppose your service called repository.findAll() but did not call repository.save()
+            verify(repository,never()).save(any())  passes
+            verifyNoInteractions(repository)     fails
+
+verifyNoInteractions()--- check unexpected additional calls. This is slightly more advanced.
+ Suppose the service is expected to call: repository.save(employee);
+ But due to a coding mistake, it also calls: repository.delete()
+If repository was called through delete(), verifyNoInteractions(repository) fails
+
+---> Inorder()-> Verify the sequence of method calls
+            InOrder inOrder = inOrder(
+                    orderRepository,
+                    paymentService,
+                    emailService
+                                    );     If the interactions happened in a different order instead of this order, the verification fails.
+
+
+                                Challenges
+Q. Write the complete Mockito verification code to prove:
+- repository.save() happens exactly once.
+- emailService.sendWelcomeEmail() happens exactly once.
+- Saving happens before sending the email.
+            snap code:
+              Employee employee= new Employee(10L,"Ravi");
+              Inorder inorder= inOrder(repository, emailService);
+              inorder.verify(repository, times(1)).save(employee);
+              inorder.verify(emailService,times(1)).sendWelcomeEmail(employee);
+
+A payment validation fails.
+
+Write the two Mockito verification statements that prove:
+- processPayment() was never called.
+- sendReceipt() was never called.
+You don't need to rewrite the whole test class. Just write the verification statements.
+        Explanation:  If payment validation fails then I want that processPayment and sendReceipt should not be called the we write this line of code...
+        verify.(paymentService,never()).save(processPayment)
+        verify.(notificationService, never()).save(sendReceipt);
+    And if we want that this method should no interaction even for any unexpected call...
+    verifyNoInteractions(processPayment,sendReceipt);

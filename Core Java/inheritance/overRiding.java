@@ -6,11 +6,10 @@ public class overRiding {
         s.display();      // Welcome to the coding world:
 
         sup sup= new sup();
-        sup.display();     //  Hello, World!       Since the base class objecct is created so the base class method (display()) is executed
+        sup.display();     //  Hello, World!       Since the base class object is created so the base class method (display()) is executed
 
         sup sup1= new sub();
-        sup1.display();   // Welcome to the coding world:     Since the derived class object is created so the base class method is overrided and 
-                            //                                  the derived class method is executed
+        sup1.display();   // Welcome to the coding world:     Since the actual object is of the derived class, Java invokes the overridden method of the derived class.
 
         // sub s1= new sup();      this throws error because we cannot create object of base class by taking reference of derived class.... but it's opposite is applicable.   
         //  EX:->   Since a class tv which is old and other class smart tv which is inherit tv class with some extra feature. So Smart TV can be TV but old TV can't be smart TV 
@@ -34,13 +33,13 @@ public class overRiding {
 
 
 
-        tv t1= new smartTv();      // this method is called DYNAMIC METHOD DISPATCH:-> By holding reference of super class and creating an object of derived class.    why it is called because by creating object it creates in heap memory which is dynamic
+        tv t1= new smartTv();      // this method is called DYNAMIC METHOD DISPATCH:-> By holding reference of super class and creating an object of derived class.    It is called Dynamic Method Dispatch because the method to execute is decided dynamically at runtime.
 
 
 
         t1.changeChannel(); // Smart channel is changed by using remote..
         t1.switchON();  //Smart TV is switched on by remote..
-        // t1.browse();    this method is not called because the reference has no knowledge about this method becasue of reference of super class 
+        // t1.browse();    this method is not called because the reference has no knowledge about this method becasue of reference of super class....       ......The compiler only checks the methods available in the reference type.      If you want to call it  ((smartTv)t).browse();     
 
         // smartTv t2= new tv();    this throws error we cann't create object of base class by taking reference of derived class or subclass
     }
@@ -87,26 +86,11 @@ class smartTv extends  tv{
     }
 }
 
-
-
-
 //                                                      !IMPORTANT NOTE    
-
 
 //                                      IN dynamic dispatch method if the super class method is overrided in derived class then the method of derived class will execute or call and also then extra method of derived class is not applicable to call or execute in dynamic method dispatch..
 
-
-
-
-
-
-
 // //                                                          Extra Knowledge
-
-
-
-
-
 
 // package inheritance;
 
@@ -128,7 +112,7 @@ class smartTv extends  tv{
 // }
 
 // // And One more:-> overrided is applicable in different access specifiers if super class has more strict access specifiers than the sub class or derived class and if super class or base class has less strict access specifiers then it is not an overriding method
-
+    //  A subclass cannot reduce the visibility.
 // public class overRiding {
 
 //     public static void main(String[] args) {

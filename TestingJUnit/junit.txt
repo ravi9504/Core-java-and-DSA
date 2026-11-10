@@ -1,0 +1,128 @@
+
+  Software testing is the process of verifying whether software behaves as expected under different conditions. 
+  Whenever a developer changes the application, the tests can run again and identify unexpected behavior. 
+  
+  This provides three major benefits:
+  1. Reliability: Detect bugs before deployment.
+  2. Regression prevention: Ensure previously working functionality doesn't break after modifications.
+  3. Confidence: Developers can refactor existing code with greater confidence.   
+This is why companies integrate automated tests  into their CI/CD pipelines.
+
+
+                            JUnit    
+    It is a testing framework for java applications .
+    It allows depelopers to :
+    Write autmated tests, Executed test methods, Verify expected results, Check exception behavior, Organize test cases, Execute tests autmatically during builds
+    JUnit 5 is also called junit jupiter.
+             Feature	JUnit 4	         JUnit 5
+      Test annotation	@Test	          @Test
+      Before each test	@Before	          @BeforeEach
+      After each test	@After	          @AfterEach
+      Before all tests	@BeforeClass	  @BeforeAll
+      After all tests	@AfterClass	      @AfterAll
+      Assertions	    Assert	          Assertions
+      Architecture	   Older architecture Modular architecture
+
+
+    We have two separate directories:
+      src/main/java: Actaul application code.
+      src/test/java: Automated test code.
+
+   // @Test: This annotation is used to mark a method as a test method. It indicates that the method should be executed as part of the test suite.
+   assertEquals(expected, actual): This method is used to compare the expected value with the actual value. If they are not equal, the test will fail.
+
+
+   There is a pattern called AAA (Arrange, Act, Assert) that is commonly used in unit testing to structure test cases. It helps to organize the test code and make it more readable and maintainable. The AAA pattern consists of three main steps:
+   1. Arrange: In this step, you set up the necessary preconditions and inputs for the test. This may involve creating objects, initializing variables, or configuring the environment to ensure that the test can be executed correctly.
+   2. Act: In this step, you perform the action or invoke the method that you want to test. This is where you execute the code under test and capture any results or outputs that are produced.
+   3. Assert: In this step, you verify that the actual results obtained from the action match the expected results. You use assertions to compare the actual output with the expected output and determine whether the test passes or fails.
+
+   Behind the Scenes: What happens when JUnit runs?
+   Developer-> Maven test commmand-> Maven Surfire Plugin-> JUnit Platform-> JUnit Jupiter Engine-> Discovers @Test methods-> Executes test methods -> Assertions are evaluated-> Test results are passed back to the developer.
+     JUnit platform-> Provides the programming for launching testing frameworks.
+     JUnit Jupiter-> Provides the programming model and engine for JUnit 5 tests.
+     Maven Surfire-> Integerates test execution into Maven's test lifecycle.
+
+
+     assertEquals(5000.0, result, 0.001);
+     Why did I use 0.001?         For floating point calculations,tinu precision differences can occur. JUnit's three-argument
+            assertEquals(expected,actual, delta) allows a tolerance.
+            For example, if the expected value is 5000.0 , a delta of 0.001 accepts a result within that tolerance.
+
+
+            assertEquals(expected,actual)        values are equal
+            assertNotEquals(expected,actual)     values are not equal
+            assertTrue(condition)                  condition is true
+            assertFalse(condition)                 condition is false
+            assertNull(object)                     object/value is null
+            assertNotNull(object)                  object/value is not null
+            assertArrayEquals(expectedArray, actualArray)  arrays are equal
+            assertSame(expected, actual)             Both references point to the same object
+            assertNotSame(expected, actual)          References point to different objects
+            assertThrows(.....)                     An expected execption is thrown 
+            assertTimeout(Duration.ofMillis(100), () -> { ... })  Test completes within the specified time limit
+            assertDoesNotThrow(.....)                  No exception is thrown during the execution of the code block
+            assertAll(.....)                               All assertions in the provided Executable pass
+
+
+
+                    Parameterized Tests
+    Parameterized tests allow you to run the same test method with different sets of input data.
+     import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+   with parameterized test example......
+class EmployeeTest {
+
+    boolean isEligible(int age) {
+        return age >= 18;
+    }
+
+     @ParameterizedTest
+    @CsvSource({
+        "25, true",
+        "18, true",
+        "17, false",
+        "10, false"
+    })
+    void shouldCheckEligibility(int age, boolean expected) {
+
+        boolean actual = isEligible(age);
+
+        assertEquals(expected, actual);
+    }
+}
+          other useful parameterized-test sources:
+            @ValueSource     ---- Simple values
+            @CsvSource       ---- Comma-separated values  (Multiple arguments per row)
+            @MethodSource    ---- Values provided by a static method (Complex test data from a java method)
+            @NullSource      ---- Supplies null values 
+            @EmptySource    ---- Supplies empty values (e.g., empty strings, empty collections)  
+            @NullAndEmptySource ---- Combines @NullSource and @EmptySource to provide both null and empty values
+
+
+        Exception Testing
+        IllegalArgumentException exception = assertThrows(
+    IllegalArgumentException.class,
+    () -> service.isEligible(-5)
+    );
+    assertEquals("Invalid age", exception.getMessage());
+
+    Nested Tests  and Test Organization
+    JUnit provides the @Nested to organize related tests inside a test class. This allows you to create a hierarchy of test classes, making it easier to group and manage tests that share common setup or context. 
+
+
+
+    Where do the tests appear in the report?
+    After running tests, check:      target/surfire-reports/TEST-EmployeeTest.xml
+                                                            EmployeeTest.txt
+    
+    Remember these seven rules: 
+     1. Test business behaviour, not private implementation details. 
+     2. Give test meaningful names. 
+     3. Test positive,negative and boundary cases.
+     4. Keep tests independent.
+     5. Avoid unnecessary shared mutable state. 
+     6. Use mocks when external dependencies need isolation.
+     7. Never ignore test failures just to make build green. Fix the underlying issue instead.
+
+
