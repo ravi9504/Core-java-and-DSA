@@ -1,7 +1,8 @@
-import TestingJUnit.mavenProjectForTesting.test.InventoryRepository;
-import TestingJUnit.mavenProjectForTesting.test.NotificationService;
-import TestingJUnit.mavenProjectForTesting.test.Order;
+package com.test.mavenProjectForTesting.test;
 
+import com.test.mavenProjectForTesting.test.NotificationService;
+import com.test.mavenProjectForTesting.test.Order;
+import mavenProjectForTesting.test.InventoryRepository;
 public class InventoryService {
     private final InventoryRepository inventoryRepository;
     private final NotificationService notificationService;

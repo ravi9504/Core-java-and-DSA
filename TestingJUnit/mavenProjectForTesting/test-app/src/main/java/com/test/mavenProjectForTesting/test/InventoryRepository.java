@@ -1,7 +1,4 @@
-package mavenProjectForTesting.test-app.src.main.java.com.test;
-
-import TestingJUnit.mavenProjectForTesting.test.Order;
-
+package com.test.mavenProjectForTesting.test;
 public interface InventoryRepository {
     void reserve(Order order);
 } 

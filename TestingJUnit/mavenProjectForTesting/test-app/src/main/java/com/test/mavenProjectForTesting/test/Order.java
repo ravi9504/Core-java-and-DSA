@@ -1,4 +1,4 @@
-package TestingJUnit.mavenProjectForTesting.test-app.src.main.java.com;
+package com.test.mavenProjectForTesting.test;
 
 public class Order {
     private Long orderId;
