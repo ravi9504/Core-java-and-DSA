@@ -1,1 +1,4 @@
-com\test\App.class
+com\test\mavenProjectForTesting\test\InventoryRepository.class
+com\test\mavenProjectForTesting\test\Order.class
+com\test\mavenProjectForTesting\test\InventoryService.class
+com\test\mavenProjectForTesting\test\NotificationService.class

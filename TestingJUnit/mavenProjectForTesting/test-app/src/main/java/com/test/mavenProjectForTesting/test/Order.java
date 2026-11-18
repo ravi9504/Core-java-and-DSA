@@ -1,17 +1,17 @@
 package com.test.mavenProjectForTesting.test;
 
 public class Order {
-    private Long orderId;
+    private int orderId;
     private String productName;
     private int quantity;
 
-    public Order(Long orderId,String productName, int quantity){
+    public Order(int orderId,String productName, int quantity){
         this.orderId=orderId;
         this.productName=productName;
         this.quantity=quantity;
     }
 
-    public Long getOrderId() {
+    public int getOrderId() {
         return orderId;
     }
 
