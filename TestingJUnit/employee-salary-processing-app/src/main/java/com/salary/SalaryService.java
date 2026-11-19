@@ -2,6 +2,7 @@ package com.salary;
 
 import com.salary.SalaryRepository;
 import com.salary.NotificationService;
+import TestingJUnit.employee.SalaryRecord;
 public class SalaryService {
 
     private final SalaryRepository salaryRepository;
