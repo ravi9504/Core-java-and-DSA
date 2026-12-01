@@ -1,0 +1,15 @@
+-------------------------------------------------------------------------------
+Test set: com.service.com.service.productServiceTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.027 s <<< FAILURE! -- in com.service.com.service.productServiceTest
+com.service.com.service.productServiceTest -- Time elapsed: 0.027 s <<< ERROR!
+java.lang.NoClassDefFoundError: ProductRepository
+	at java.base/java.lang.Class.getDeclaredFields0(Native Method)
+	at java.base/java.lang.Class.privateGetDeclaredFields(Class.java:2930)
+	at java.base/java.lang.Class.getDeclaredFields(Class.java:2249)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.ClassNotFoundException: ProductRepository
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	... 4 more
+

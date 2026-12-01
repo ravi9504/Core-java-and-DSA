@@ -1,0 +1,5 @@
+com\bookissuesystem\Book.class
+com\bookissuesystem\LoanRepository.class
+com\bookissuesystem\LibraryService.class
+com\bookissuesystem\LibraryMember.class
+com\bookissuesystem\LoanRecord.class

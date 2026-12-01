@@ -1,0 +1,3 @@
+com\service\Product.class
+com\service\ProductRepository.class
+com\service\ProductService.class
