@@ -1,0 +1,27 @@
+Level 1 — Fundamental testing (20 marks)
+    1. Set up Mockito using @ExtendWith(MockitoExtension.class).
+    2. Create a mock of SalaryRepository.
+    3. Inject the mock into SalaryService.
+    4. Write a successful salary-generation test.
+    5. Verify the returned total salary is correct using assertions.
+
+Level 2 — ArgumentCaptor and verification (25 marks)
+    6. Capture the SalarySlip passed to salaryRepository.save().
+    7. Verify the employee ID, name, base salary, bonus and total salary in the captured object.
+    8. Write another test that generates salary slips for two different employees.
+    9. Capture both arguments and verify them using getAllValues().
+    10. Verify that save() was called exactly twice.
+
+Level 3 — Exception and negative testing (25 marks)
+    11. Test what happens when the employee is null.
+    12. Test what happens when the employee's salary is zero.
+    13. Test what happens when the bonus is negative.
+    14. Verify that the repository is not called when validation fails.
+    15. Simulate a repository failure using doThrow() and verify that the exception propagates.
+
+Level 4 — Industry-level testing (30 marks)
+    16. Use @BeforeEach appropriately to prepare common test data.
+    17. Write a parameterized test for multiple negative bonus values.
+    18. Use assertAll() to group related salary-slip assertions.
+    19. Explain the difference between verify(), times(), never() and verifyNoInteractions().
+    20. Explain why we mock the repository instead of connecting to a real database in this unit test.
